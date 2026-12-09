@@ -90,6 +90,41 @@ When exploited, EternalBlue allowed attackers to execute arbitrary code remotely
 This meant an attacker could take control of a vulnerable system simply by connecting to it over the network.
 
 ---
+### SMBv1 and Port 445
+
+The EternalBlue exploit targeted a vulnerability in Microsoft's Server Message Block version 1 (SMBv1) protocol.
+
+SMB is a network file-sharing protocol used by Windows systems to:
+
+- Share files and folders
+- Share printers
+- Enable communication between computers on a network
+
+SMB traffic commonly operates over **TCP Port 445**, which is typically used for file and printer sharing within Windows environments.
+
+The vulnerability allowed a remote attacker to send specially crafted packets to a vulnerable system listening on Port 445 and execute arbitrary code without authentication. As a result, an attacker could gain control of a device without requiring a user to click a link, open an email attachment, or provide credentials.
+
+This made EternalBlue particularly dangerous because systems could be compromised simply by being connected to a network where vulnerable devices were present.
+
+### The Shadow Brokers Leak
+
+In April 2017, a hacking group known as **The Shadow Brokers** publicly released a collection of cyber offensive tools that were widely believed to have originated from the United States National Security Agency (NSA).
+
+Among the leaked tools was the **EternalBlue** exploit.
+
+The publication of EternalBlue provided cyber criminals and hostile actors with access to a highly effective method of attacking vulnerable Windows systems. Within weeks, ransomware operators incorporated the exploit into WannaCry, allowing the malware to spread automatically between unpatched devices.
+
+The Shadow Brokers leak transformed what had previously been a closely held intelligence capability into a globally available attack tool. This significantly increased the scale and impact of WannaCry and sparked widespread debate regarding vulnerability disclosure and the risks associated with government stockpiles of cyber weapons.
+
+### Why This Mattered
+
+Without EternalBlue, WannaCry would likely have behaved like many traditional ransomware variants, relying primarily on phishing emails or other user interactions to infect additional systems.
+
+By combining ransomware with an exploit targeting SMBv1 over Port 445, the attackers created a self-propagating worm capable of rapidly infecting thousands of devices across interconnected networks.
+
+This combination of ransomware and worm functionality was one of the main reasons the attack was able to spread so quickly across organisations such as the NHS.
+
+---
 
 ## Why Was the NHS Vulnerable?
 
